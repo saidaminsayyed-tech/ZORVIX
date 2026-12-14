@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { Strategy, VerifyCallback } from 'passport-google-oauth20';
 import { ConfigService } from '@nestjs/config';
+import { getVercelOrigin } from '../../common/utils/vercel-url';
 
 @Injectable()
 export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
@@ -11,7 +12,7 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
       clientSecret: configService.get<string>('GOOGLE_CLIENT_SECRET') || 'not-configured',
       callbackURL:
         configService.get<string>('GOOGLE_CALLBACK_URL') ||
-        'http://localhost:4000/api/auth/google/callback',
+        `${getVercelOrigin(configService) || 'http://localhost:4000'}/api/auth/google/callback`,
       scope: ['email', 'profile'],
       prompt: 'select_account',
       accessType: 'online',

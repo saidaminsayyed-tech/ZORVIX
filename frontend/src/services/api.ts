@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
+export const API_URL = import.meta.env.VITE_API_URL || '/api';
 
 export const resolveMediaUrl = (url?: string | null): string | undefined => {
   if (!url) return undefined;

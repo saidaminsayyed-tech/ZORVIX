@@ -23,6 +23,7 @@ import {
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { OAuth2Client } from 'google-auth-library';
+import { getVercelOrigin } from '../common/utils/vercel-url';
 
 @ApiTags('Auth')
 @Controller('auth')
@@ -53,7 +54,7 @@ export class AuthController {
     const clientSecret = this.configService.get<string>('GOOGLE_CLIENT_SECRET');
     const callbackUrl =
       this.configService.get<string>('GOOGLE_CALLBACK_URL') ||
-      'http://localhost:4000/api/auth/google/callback';
+      `${getVercelOrigin(this.configService) || 'http://localhost:4000'}/api/auth/google/callback`;
 
     const googleClient = new OAuth2Client(clientId, clientSecret, callbackUrl);
     const authorizationUrl = googleClient.generateAuthUrl({
@@ -70,7 +71,10 @@ export class AuthController {
   @UseGuards(AuthGuard('google'))
   async googleAuthCallback(@Req() req: any, @Res() res: Response) {
     const authResult = await this.authService.googleAuthUser(req.user);
-    const frontendUrl = this.configService.get<string>('FRONTEND_URL') || 'http://localhost:5173';
+    const frontendUrl =
+      this.configService.get<string>('FRONTEND_URL') ||
+      getVercelOrigin(this.configService) ||
+      'http://localhost:5173';
     const params = new URLSearchParams({
       accessToken: authResult.accessToken,
       refreshToken: authResult.refreshToken,

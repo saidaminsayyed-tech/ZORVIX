@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
 import { io } from 'socket.io-client';
 import { useAuth } from './AuthContext';
+import { API_URL } from '../services/api';
 
 interface Toast {
   id: string;
@@ -30,8 +31,8 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
   useEffect(() => {
     if (!user?.id) return;
-    const baseUrl = (import.meta.env.VITE_API_URL || 'http://localhost:4000/api').replace('/api', '');
-    const socket = io(`${baseUrl}/ws`, { transports: ['websocket', 'polling'] });
+    const apiOrigin = new URL(API_URL, window.location.origin).origin;
+    const socket = io(`${apiOrigin}/ws`, { transports: ['websocket', 'polling'] });
     socket.on('connect', () => {
       socket.emit('join', { userId: user.id });
     });

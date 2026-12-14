@@ -8,9 +8,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useNotification } from '../../contexts/NotificationContext';
 import { ThemeToggle } from '../../components/ThemeToggle';
 import { LanguageSwitcher } from '../../components/LanguageSwitcher';
-import { api } from '../../services/api';
-
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
+import { api, API_URL } from '../../services/api';
 
 const loginSchema = z.object({
   email: z.string().email(),
@@ -107,7 +105,7 @@ export const LoginPage: React.FC = () => {
         </div>
 
         <a
-          href={`${API_BASE}/auth/google`}
+          href={`${API_URL}/auth/google`}
           className="w-full h-14 flex items-center justify-center gap-3 rounded-xl border border-slate-700 bg-transparent text-white text-base font-semibold hover:bg-slate-800/50 transition-colors"
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" className="w-5 h-5">
