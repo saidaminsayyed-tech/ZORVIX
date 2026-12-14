@@ -5,10 +5,8 @@ import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { LearningService } from './learning.service';
 import { KnowledgeLevel } from '../common/enums/skillmap.enums';
-import {
-  LEARNING_SUBJECTS,
-  LearningSubject,
-} from './schemas/subject-learning-progress.schema';
+import { LEARNING_SUBJECTS } from './schemas/subject-learning-progress.schema';
+import type { LearningSubject } from './schemas/subject-learning-progress.schema';
 
 class SubjectDto {
   @IsIn(LEARNING_SUBJECTS)
