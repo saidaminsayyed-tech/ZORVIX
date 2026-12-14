@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#F8FAFC] text-[#0F172A] dark:bg-[#0B1020] dark:text-[#F8FAFC] transition-colors duration-300;
+  }
+}
+
+.glass-card {
+  @apply bg-white dark:bg-[#141B2D] border border-slate-200/80 dark:border-slate-800/80 rounded-2xl shadow-sm transition-all duration-300;
+}
+
+.gradient-btn {
+  @apply bg-gradient-to-r from-[#7C3AED] to-[#2563EB] dark:from-[#8B5CF6] dark:to-[#3B82F6] text-white font-medium rounded-xl px-4 py-2.5 shadow-md hover:opacity-95 active:scale-[0.99] transition-all disabled:opacity-50;
+}
+
+.input-field {
+  @apply w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0B1020]/60 px-3.5 py-2.5 text-sm text-[#0F172A] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] dark:focus:ring-[#8B5CF6] transition-colors;
+}
